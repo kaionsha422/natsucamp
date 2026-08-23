@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>떠나자! 카이온샤🌊 여름합숙 ☀️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f8ff; /* 시원한 여름 배경색 */
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+
+        /* 물방울(버블) 올라가는 효과 */
+        .bubble {
+            position: fixed;
+            bottom: -20px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-110vh) translateX(20px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 여름 바다 느낌의 그라데이션 */
+        .hero-bg {
+            background: linear-gradient(180deg, #06b6d4 0%, #3b82f6 50%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 카드 호버 효과 (3D 틸트 느낌) */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #0ea5e9, #3b82f6, #6366f1);
+            z-index: 0;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bubbleContainer = document.body;
+            const createBubble = () => {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // 랜덤 크기, 위치, 속도 설정
+                const size = Math.random() * 20 + 10; // 10px ~ 30px
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 5 + 4 + 's'; // 4s ~ 9s
+                
+                bubbleContainer.appendChild(bubble);
+
+                setTimeout(() => {
+                    bubble.remove();
+                }, 9000); // 애니메이션 최대 길이보다 조금 길게
+            };
+            setInterval(createBubble, 300); // 버블 생성 주기
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <header class="hero-bg relative min-h-screen flex items-center justify-center text-white pb-20">
+        <!-- 배경 장식 -->
+        <div class="absolute top-10 left-10 text-yellow-300 opacity-60 text-4xl animate-[spin_10s_linear_infinite]">☀️</div>
+        <div class="absolute bottom-20 right-10 text-white opacity-40 text-6xl transform rotate-12">🌊</div>
+        <div class="absolute top-1/4 left-5 text-white opacity-30 text-3xl">🏖️</div>
+        <div class="absolute top-1/3 right-1/4 text-white opacity-30 text-2xl -rotate-12">🍉</div>
+
+        <div class="relative z-20 text-center px-4 w-full max-w-4xl pt-10">
+            <span class="inline-block py-2 px-4 rounded-full bg-white/20 backdrop-blur-md text-sm font-bold mb-6 border border-white/40 shadow-[0_0_15px_rgba(255,255,255,0.5)]">
+                📅 8월 28일 - 29일 (1박 2일)
+            </span>
+            
+            <!-- 가독성을 높인 깔끔한 메인 타이틀 -->
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight text-white drop-shadow-md">
+                떠나자! 카이온샤 여름합숙
+            </h1>
+            
+            <div class="bg-black/20 rounded-2xl p-4 inline-block mb-10 backdrop-blur-sm border border-white/10">
+                <p class="text-xl md:text-2xl text-cyan-100 font-medium">
+                    경성대·부경대역 집합 🚇 <span class="mx-2 text-yellow-400">➜</span> 송정 해수락팬션 🏖️
+                </p>
+                <p class="text-sm md:text-base text-cyan-50 mt-2 opacity-90">
+                    * 오후 2시 경성대·부경대역 집합 또는 오후 3시 숙소 개별 합류 가능!
+                </p>
+            </div>
+            
+            <div>
+                <a href="#apply" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-blue-900 transition-all duration-200 bg-yellow-400 text-lg rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 hover:bg-yellow-300 hover:scale-105 shadow-[0_10px_20px_rgba(250,204,21,0.4)] overflow-hidden">
+                    <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                    <span class="relative flex items-center">
+                        공지방 투표하러 가기 <i class="fas fa-paper-plane ml-2 group-hover:animate-bounce"></i>
+                    </span>
+                </a>
+            </div>
+            
+            <div class="absolute bottom-8 left-0 right-0 animate-bounce">
+                <p class="text-sm opacity-90 mb-2 font-light">Scroll Down</p>
+                <i class="fas fa-chevron-down text-2xl text-yellow-300 drop-shadow-[0_0_5px_rgba(255,255,0,0.8)]"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 -mt-24 relative z-30 pb-20">
+        
+        <!-- 회장단 인사말 / 소개글 섹션 -->
+        <section class="mb-8">
+            <div class="glass-morphism rounded-3xl shadow-xl p-8 border border-white/80 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-300 rounded-bl-full opacity-20 -mr-10 -mt-10"></div>
+                
+                <div class="flex items-center mb-4">
+                    <div class="bg-cyan-500 text-white p-3 rounded-2xl shadow-md mr-4 text-xl">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gray-900">가장 찬란했던 여름의 끝에서</h3>
+                        <p class="text-xs text-cyan-600 font-bold">카이온샤 부원 여러분께 💌</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed font-medium">
+                    <p>
+                        반갑습니다, 카이온샤 부원 여러분!
+                    </p>
+                    <p>
+                        어느새 26년의 뜨거웠던 여름이 저물어가고 있습니다. 이번 여름합숙이 카이온샤와 함께했던 가장 찬란하고 반짝이는 추억으로 여러분의 기억 속에 깊이 남기를 바랍니다.
+                    </p>
+                    <p>
+                        푸른 송정 바다에서 일상의 스트레스는 모두 날려버리고, 서로 웃고 떠들며 잊지 못할 페이지를 함께 채워나가면 좋겠습니다. 두근거리는 마음만 챙겨서 가볍게 와주세요! 이번 여름의 마침표를 우리 카이온샤와 함께 멋지게 찍어봅시다! 🏄‍♂️✨
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-200/60 flex justify-end items-center">
+                    <span class="text-sm font-bold text-gray-800">카이온샤 카게 일동 ✍️</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="glass-morphism p-6 rounded-3xl shadow-xl text-center hover-card border-t-4 border-cyan-500">
+                <div class="bg-cyan-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="fas fa-subway text-3xl text-cyan-600"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 text-lg">출발</h3>
+                <p class="text-2xl font-black text-cyan-600 my-1">14:00</p>
+                <p class="text-sm text-gray-500 font-medium">8/28 (경성대역 또는 숙소 개별도착)</p>
+            </div>
+            <div class="glass-morphism p-6 rounded-3xl shadow-xl text-center hover-card border-t-4 border-blue-500">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="fas fa-utensils text-3xl text-blue-600"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 text-lg">해산</h3>
+                <p class="text-2xl font-black text-blue-600 my-1">11:00</p>
+                <p class="text-sm text-gray-500 font-medium">8/29 (행사 종료 후 든든한 국밥!)</p>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <section class="bg-white rounded-3xl shadow-xl p-8 mb-8 border border-cyan-100">
+            <h2 class="text-2xl font-black mb-8 flex items-center text-blue-900">
+                <span class="bg-cyan-100 text-blue-600 rounded-lg p-2 mr-3 shadow-md">
+                    <i class="far fa-clock"></i>
+                </span>
+                여름합숙 상세 일정
+            </h2>
+
+            <div class="relative pl-8">
+                <div class="timeline-line"></div>
+
+                <!-- Day 1 -->
+                <div class="mb-10 relative z-10">
+                    <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-6 inline-block shadow-lg transform -translate-x-2">
+                        Day 1 (8/28)
+                    </div>
+                    
+                    <div class="space-y-8 mt-2">
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-cyan-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-cyan-600 w-24 text-lg">14:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">경성대·부경대역 만남 🚇</p>
+                                    <p class="text-gray-500 text-sm">2호선에서 모여서 다함께 송정으로 이동!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-cyan-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-cyan-600 w-24 text-lg">15:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">송정 숙소 도착 및 오리엔테이션 🏖️</p>
+                                    <p class="text-gray-500 text-sm"><span class="font-bold text-blue-500">개별 이동자는 3시까지 숙소 도착!</span> 활동복 환복 및 팀 편성 진행</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">16:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">바다 프로그램 시작! 🌊</p>
+                                    <p class="text-gray-500 text-sm">해변 피구 / 수박깨기 🍉 / 바다레이스 / 자유시간</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">18:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">저녁 식사 🍖</p>
+                                    <p class="text-gray-500 text-sm">바다에서 놀고 난 뒤 꿀맛 같은 식사시간</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-indigo-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-indigo-600 w-24 text-lg">20:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">나츠마츠리 프로그램 🏮</p>
+                                    <p class="text-gray-500 text-sm font-bold text-red-500">※ 프로그램은 기밀!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-indigo-700 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-indigo-700 w-24 text-lg">22:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">시상식 및 술자리 시작 🍻</p>
+                                    <p class="text-gray-500 text-sm">오늘의 MVP는 누구?! 본격적인 달리기 시작</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-purple-800 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-purple-800 w-24 text-lg">24:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">심야 프로그램 🌙</p>
+                                    <p class="text-gray-500 text-sm">피곤하면 먼저 자도 됨 😴</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-gray-800 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-gray-800 w-24 text-lg">02:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">공식 프로그램 종료 💤</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative z-10">
+                    <div class="bg-gradient-to-r from-orange-400 to-yellow-500 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-6 inline-block shadow-lg transform -translate-x-2">
+                        Day 2 (8/29)
+                    </div>
+                    
+                    <div class="space-y-8 mt-2">
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-orange-400 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-orange-500 w-24 text-lg">10:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">기상 및 뒷정리 🧹</p>
+                                    <p class="text-gray-500 text-sm">숙소 정리 및 퇴실 준비</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-yellow-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-yellow-600 w-24 text-lg">11:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">행사 종료 및 국밥집 🍲</p>
+                                    <p class="text-gray-500 text-sm">시원하게 국밥 한 그릇 먹고 해산합니다!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Costs Section -->
+        <section class="mb-8 hover-card">
+            <div class="bg-gradient-to-br from-cyan-600 via-blue-600 to-indigo-700 rounded-3xl shadow-2xl p-8 text-white relative overflow-hidden border border-blue-400">
+                <!-- Background Decoration -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-yellow-400 rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute bottom-10 left-10 w-32 h-32 bg-cyan-300 rounded-full blur-3xl opacity-30"></div>
+
+                <h2 class="text-2xl font-black mb-2 relative z-10"><i class="fas fa-won-sign text-yellow-400 mr-2"></i> 참가비 안내</h2>
+                <p class="text-blue-100 mb-6 text-sm relative z-10">숙박비, 식대, 프로그램 진행비 일체 포함</p>
+
+                <div class="flex items-center justify-center bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/20 relative z-10">
+                    <span class="text-5xl md:text-6xl font-black text-yellow-300 drop-shadow-md">40,000</span>
+                    <span class="text-2xl ml-2 font-bold text-white mt-4">원 / 1인</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preparation Checklist -->
+        <section class="mb-8">
+            <div class="bg-white rounded-3xl shadow-lg p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-100 rounded-bl-full opacity-50 -mr-10 -mt-10"></div>
+                
+                <h2 class="text-2xl font-black mb-6 text-gray-800 flex items-center relative z-10">
+                    <span class="bg-cyan-100 text-cyan-600 rounded-lg p-2 mr-3 shadow-sm">
+                        <i class="fas fa-suitcase-rolling"></i>
+                    </span>
+                    준비물 체크리스트
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 relative z-10">
+                    <!-- Essential Items -->
+                    <div class="bg-blue-50/70 rounded-2xl p-5 border border-blue-100">
+                        <h3 class="text-lg font-black text-blue-600 mb-4 flex items-center border-b border-blue-200 pb-2">
+                            <i class="fas fa-check-circle mr-2"></i> 필수 지참 (여름 필수품!)
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">수영복 또는 젖어도 되는 옷</strong> (바다 입수 대비 🌊)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">선크림</strong> (자외선 차단 필수!)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">여분의 수건</strong> (숙소 수건이 부족할 수 있어요)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">헤어 드라이어</strong> (인원이 많아 개인용이 있으면 좋아요)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">최애 과자 또는 안주거리 🍪</strong> (필수 품목!)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-400 mt-1 mr-2"></i>
+                                <span>개인 세면 및 위생 용품, 속옷 및 편한 옷</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Optional Items -->
+                    <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200">
+                        <h3 class="text-lg font-black text-gray-600 mb-4 flex items-center border-b border-gray-200 pb-2">
+                            <i class="fas fa-lightbulb mr-2"></i> 선택 사항
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-plus text-gray-400 mt-1 mr-2"></i>
+                                <span>개인 상비약 (멀미약, 개인 복용약 등)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-plus text-gray-400 mt-1 mr-2"></i>
+                                <span>보조 배터리 & 충전기</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bank Info -->
+        <section class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-3xl p-8 mb-8 text-center relative shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex justify-center items-center">
+                <i class="fas fa-money-check-alt text-yellow-600 mr-2"></i> 입금 계좌
+            </h2>
+            <div class="bg-[#FEE500] p-6 rounded-2xl border border-yellow-400 shadow-md mb-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span class="font-bold text-gray-900 mb-2 text-lg flex items-center"><i class="fas fa-comment text-gray-800 mr-2"></i> 카카오뱅크</span>
+                <p class="text-3xl font-mono font-black text-gray-900 tracking-wider" id="account-number">7979-45-38264</p>
+                <p class="text-gray-800 mt-2 font-medium">예금주: 김*준</p>
+            </div>
+            <button onclick="copyAccount()" class="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold py-4 px-6 rounded-xl transition duration-200 shadow-[0_4px_0_rgb(180,83,9)] hover:shadow-[0_2px_0_rgb(180,83,9)] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]">
+                <i class="far fa-copy mr-2"></i> 계좌번호 원터치 복사
+            </button>
+            <div id="copy-toast" class="hidden fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-bold z-50 transition-opacity duration-300">
+                ✅ 계좌번호가 복사되었습니다!
+            </div>
+        </section>
+
+        <!-- Apply CTA Section -->
+        <section id="apply" class="mb-8">
+            <div class="bg-gradient-to-r from-cyan-500 to-blue-600 rounded-3xl shadow-2xl p-10 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-300 rounded-full blur-3xl opacity-40 -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-400 rounded-full blur-3xl opacity-40 -ml-20 -mb-20"></div>
+
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4 relative z-10 text-shadow-sm">공지방 투표 참가 🚀</h2>
+                <p class="text-cyan-50 mb-8 font-medium relative z-10 text-lg">송정 푸르른 바다에서 잊지 못할 여름의 추억을 함께 만들어요 🏄‍♂️</p>
+
+                <!-- 카카오톡 공지방 투표 링크 적용 -->
+                <a href="https://invite.kakao.com/tc/NKY49Vp1qh" target="_blank" rel="noopener noreferrer" class="inline-block bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-black text-xl py-4 px-10 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(250,204,21,0.5)] hover:scale-105 hover:shadow-[0_0_30px_rgba(250,204,21,0.7)] relative z-10">
+                    공지방 투표 참가 💬
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-500 text-sm pb-8 relative z-20">
+        <p>© 2026 Kaionsha Summer Camp. All rights reserved.</p>
+        <p class="mt-2 text-gray-400 font-light">송정 푸르른 바다와 함께하는 카이온샤</p>
+    </footer>
+
+    <!-- Copy Account JavaScript -->
+    <script>
+        function copyAccount() {
+            const accountNumber = document.getElementById('account-number').innerText;
+            
+            // Clipboard API를 사용하여 텍스트 복사 시도
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                showToast();
+            }).catch(err => {
+                // Clipboard API가 차단된 환경(iframe 등)일 경우 Fallback 처리
+                const textArea = document.createElement("textarea");
+                textArea.value = accountNumber;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    console.error('Fallback copy failed', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            toast.style.animation = 'bounce 1s';
+            
+            // 3초 후 토스트 메시지 숨기기
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
